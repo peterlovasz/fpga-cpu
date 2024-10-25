@@ -1,0 +1,138 @@
+\\ Integer-based fixed-point calculation of e^x using Taylor series
+
+.decl
+    .define 3, "x"                 \\ Integer value of x for e^x calculation
+
+.instr
+
+    addi $t1, $zero, "x"         \\ $t1 = x
+    addi $t2, $zero, 1          \\  accumulator $t2 = 1
+
+    \\ First term: x
+    add $t2, $t2, $t1            \\ Accumulate in $t2 (t2 += 256 * x)
+
+    \\ Second term: x^2 / 2 (using shift)
+    add $t4, $t1, $zero
+    mult $t3, $t1, $t4           \\ $t3 = x^2
+    shr $t3, $t3, 1              \\ $t3 = (x^2) / 2
+    add $t2, $t2, $t3            
+
+
+    sw $t2, 2($zero) \\ Store intermediate term (x^2/2)
+
+
+    \\ x^3 / 6
+    addi $t6, $zero, -6  \\divisor
+    addi $t10, $zero, 6
+    addi $t7, $zero, 0  \\ quotient
+    add $s2, $zero, $t1
+    mult $t8, $s2, $t1  \\ $t8 = x^2
+    mult $t8, $t8, $t1  \\ $t8 = x^3 (dividend) 
+    sw $t8, 10($zero)
+
+
+    addi $s1, $zero, 5
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 4
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 3
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 2
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 1
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 0
+    beq $s1, $t8, #doneA
+
+    add $t8, $t8, $t6
+ 
+    addi $t7, $t7, 1               \\ Increment the quotient
+
+    addi $s1, $zero, 5
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 4
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 3
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 2
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 1
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 0
+    beq $s1, $t8, #doneA
+
+    add $t8, $t8, $t6
+ 
+    addi $t7, $t7, 1               \\ Increment the quotient
+
+    addi $s1, $zero, 5
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 4
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 3
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 2
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 1
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 0
+    beq $s1, $t8, #doneA
+
+    add $t8, $t8, $t6
+ 
+    addi $t7, $t7, 1               \\ Increment the quotient
+
+    addi $s1, $zero, 5
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 4
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 3
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 2
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 1
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 0
+    beq $s1, $t8, #doneA
+
+    add $t8, $t8, $t6
+ 
+    addi $t7, $t7, 1               \\ Increment the quotient
+
+    addi $s1, $zero, 5
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 4
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 3
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 2
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 1
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 0
+    beq $s1, $t8, #doneA
+
+
+    add $t8, $t8, $t6
+ 
+    addi $t7, $t7, 1               \\ Increment the quotient
+
+    addi $s1, $zero, 5
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 4
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 3
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 2
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 1
+    beq $s1, $t8, #doneA
+    addi $s1, $zero, 0
+    beq $s1, $t8, #doneA
+
+#doneA:                     
+    add $t2, $t2, $t7
+
+    sw $t2, 5($zero) 
+
+    dbg                          \\ Enter debug mode to inspect the result
