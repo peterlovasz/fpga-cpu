@@ -42,10 +42,3 @@ Opcode `0111` (`j`) is not handled in the ALU. The controller handles unconditio
 ## About the Full Project
 
 In the complete FPGA system, this datapath ran programs written for the CPU's custom instruction set. The team tested it with a Taylor series program for `e^x` and a two-player Pong game using a PS/2 keyboard and a VGA screen.
-
-## Authors (Group 14)
-
-- T.B. Schoonhoven (s3246647)
-- P.A. Lovász (s3184668)
-- J.N. Zwerver (s2850400)
-- L. van Velzen (s3273474)
